@@ -21,6 +21,8 @@ const Kit = (() => {
   const trend = (xs, name, fmt = money) => { if (xs.length < 2) return ''; const m = Math.max(...xs, 1e-9); return `<div class="gap"><h3>${name}</h3><div class="hist" role="img" aria-label="${name}: ${xs.map(x => fmt(x)).join(', ')}">${xs.map(x => `<div style="height:${Math.max(0, x) / m * 100}%" title="${fmt(x)}"></div>`).join('')}</div><p class="note row" style="justify-content:space-between"><span>Start: ${fmt(xs[0])}</span><span>Now: ${fmt(xs[xs.length - 1])}</span></p></div>`; };
   // Won or lost, never by color alone.
   const mark = (won, word = won ? 'Won' : 'Lost') => `<span class="mk ${won ? 'yes' : 'no'}"><svg viewBox="0 0 20 20" role="img" aria-label="${word}"><path d="${won ? 'M3.500 10.500 8 15 16.500 5' : 'M5 5l10 10M15 5 5 15'}"/></svg></span>`;
+  // 50 is what the common habit scores, so reaching it is surviving. Winning the final deal also counts.
+  const verdict = (score, won) => `Player ${Kit.player || '001'}: ${won || score >= 50 ? 'you survived' : 'eliminated'}`;
   const say = (p, line) => `<div class="say">${Art.face(p.name)}<div><b>${p.name}</b> <span class="note">${p.job}</span><p>${line}</p></div></div>`;
 
   // ---------- running a game without a player ----------
@@ -39,5 +41,5 @@ const Kit = (() => {
     for (let k = 0; k < runs; k++) { const v = names.map(n => G.worth(autoplay(G, 5000 + k * 13, n))), top = Math.max(...v); v.forEach((x, i) => { sum[i] += x / runs; if (x === top) best[i]++; }); }
     return names.map((n, i) => ({ name: n, mean: sum[i], best: best[i] / runs }));
   }
-  return { ...Engine, money, pct, esc, FMT, slider, opts, act, go, bars, call, table, two, head, news, trend, mark, say, autoplay, ladder, finish, sweep };
+  return { ...Engine, money, pct, esc, FMT, slider, opts, act, go, bars, call, table, two, head, news, trend, mark, verdict, say, autoplay, ladder, finish, sweep };
 })();

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Market games</title>
+<title>Quid Games</title>
 <meta name="claude:search" content="A home screen with seven business simulation games about marketing and selling AI software. Play a story campaign about a startup and an airline, or stand-alone games on brand and demand budgets, a price war, launching to islands of customers, forecasting city revenue, betting against a lead-scoring bot, and winning a hospital committee. Illustrated travel-poster worlds, forecasts scored for accuracy, and a debrief that reveals the hidden rules. Similar to a marketing strategy simulation or tycoon game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
@@ -61,7 +61,7 @@ ul{padding-left:18px;margin:0}li{margin-bottom:7px}.panel:focus{outline:0}
 .tale{max-width:720px;margin-inline:auto}.tale h2{margin-bottom:18px}.tale .acts{margin-top:30px}
 .say{display:grid;grid-template-columns:112px minmax(0,1fr);background:var(--sky);border-radius:8px;overflow:hidden;margin:20px 0;min-height:112px}.say svg{width:112px;height:100%;min-height:112px;object-fit:cover}.say>div{padding:14px 20px 16px;align-self:center}.say p{font-size:18px;line-height:1.45;margin:3px 0 0}
 .facts{list-style:none;padding:0;margin-block:18px;border-top:1px solid var(--line)}.facts li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0;margin:0}.facts b{font:500 27px/1.1 var(--serif)}
-#home h1{font-size:clamp(46px,7vw,82px);font-weight:600;letter-spacing:-.035em;margin-top:clamp(24px,4vw,52px)}#home>p{font-size:18px;color:var(--soft);margin:12px 0 clamp(26px,4vw,44px)}
+#home h1{font-size:clamp(46px,7vw,82px);font-weight:600;letter-spacing:-.035em;margin-top:clamp(24px,4vw,52px)}.inv{padding-top:clamp(24px,4vw,52px)}.inv b{color:var(--ink)}#home .inv{margin-bottom:0}#home .inv+h1{margin-top:4px}#home>p{font-size:18px;color:var(--soft);margin:12px 0 clamp(26px,4vw,44px)}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-bottom:64px}.box{display:flex;flex-direction:column;background:var(--tone);color:#fff;text-decoration:none;border-radius:8px;overflow:hidden;transition:transform .2s}.box:hover{transform:translateY(-4px)}.box>svg{display:block;width:100%;aspect-ratio:3/2;background:var(--tone)}.box div{padding:16px 20px;display:flex;flex-direction:column;flex:1}.box h2{font-size:29px}.box p{margin:4px 0 14px;color:#ffffffd9}.box .q{color:var(--gold);font-weight:600;margin:7px 0 0}.box small{font-size:14px;margin-top:auto;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff3d;padding-top:10px;color:#ffffffd9}.box small b{color:var(--gold)}
 .box.lead{grid-column:1/-1;flex-direction:row}.box.lead>svg{width:64%;aspect-ratio:2/1}.box.lead div{padding:26px 30px}.box.lead h2{font-size:clamp(38px,5vw,56px)}
 .board{overflow-x:auto;border-radius:8px;margin-top:20px;background:var(--tone)}.board svg{display:block;width:100%;min-width:680px}.isle{cursor:pointer}.isle:focus{outline:0}.isle:focus-visible>g:first-child,.isle:focus-visible>circle:first-child{outline:2px solid #fff;outline-offset:3px}
@@ -79,7 +79,7 @@ ul{padding-left:18px;margin:0}li{margin-bottom:7px}.panel:focus{outline:0}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" id="paint"></svg><nav id="tabs" aria-label="Games"><div class="in"></div></nav>
 <main>
-<section id="home" class="in" hidden><h1>Market games</h1><p>Seven small companies, seven marketing arguments to settle. Call what will happen, make your move, and see who was right.</p><div class="wall"></div></section>
+<section id="home" class="in" hidden><p class="inv"></p><h1>Quid Games</h1><p>Seven games. One budget. Most startups don't make it. Call what will happen, make your move, and find out if you were right.</p><div class="wall"></div></section>
 <section id="game" hidden><header class="scene"></header><section class="stats" aria-label="Your numbers"><div class="time"></div><div class="in"></div></section><nav class="legs" aria-label="In this game"><div class="in"></div></nav><div class="in main"><div class="panel" tabindex="-1"></div></div></section>
 <section id="runway" hidden><header class="scene"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><h1>Runway<small>Fly Tern, an AI support startup, from cheap self-serve to its first big deal.</small></h1></header>
 <section class="stats" aria-label="Company"><div class="time"></div><div class="in"></div></section>

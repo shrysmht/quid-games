@@ -8,11 +8,14 @@ const fresh = (id, seed, page = 0, replay = false) => { const s = Games[id].init
 const run = id => H.runs[id] ||= fresh(id, anySeed());
 const over = u => u.s.t >= Games[view].turns;
 
+const won = (G, s) => !!G.won && G.won(s);
+
 // ---------- home ----------
 function runwayArt() { return $('#runway .scene svg').innerHTML.replace(/ id="(plane|lights)"/g, ' id="h-$1"').replace('<g id="h-plane"', '<g transform="translate(560 170) scale(1.1)" id="h-plane"').replace(/ style="[^"]*"/g, ''); }
 function home() {
   const p = window.Runway.progress(), avg = p.done.length ? Math.round(K.mean(p.done)) : null;
-  const status = id => { const u = H.runs[id], G = Games[id]; return u && u.s.t >= G.turns ? 'Finished, see the debrief' : u && (u.s.t || typeof u.page !== 'number') ? `Continue: ${G.unit.toLowerCase()} ${u.s.t + 1} of ${G.turns}` : 'New'; };
+  const status = id => { const u = H.runs[id], G = Games[id]; return u && u.s.t >= G.turns ? `${won(G, u.s) || u.s.score.total >= 50 ? 'Survived' : 'Eliminated'}, see the debrief` : u && (u.s.t || typeof u.page !== 'number') ? `Continue: ${G.unit.toLowerCase()} ${u.s.t + 1} of ${G.turns}` : 'New'; };
+  $('#home .inv').innerHTML = `<b>Player ${K.player}</b>, you have been invited to play.`;
   $('#home .wall').innerHTML = `<a class="box lead" href="#runway"><svg viewBox="150 0 900 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${runwayArt()}</svg><div><h2>Runway</h2><p class="q">The campaign: all six arguments, one company, four years.</p><p>An airline says you are too small to matter. Take Tern from cheap self-serve to its first big deal. Includes the Theory lab.</p><small><span>${p.over ? 'Finished, see the debrief' : p.begun ? 'Continue: ' + p.leg : 'New'}</span>${avg != null ? `<b>Average ${avg}</b>` : '<span>About 40 minutes</span>'}</small></div></a>` +
     ORDER.map(id => { const G = Games[id]; return `<a class="box" data-g="${id}" href="#${id}"><svg viewBox="${id === 'cities' ? '300 20' : '260 14'} 680 392" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${G.art(null)}</svg><div><h2>${G.name}</h2><p class="q">${G.theory}</p><p>${G.blurb}</p><small><span>${status(id)}</span>${H.best[id] != null ? `<b>Best ${H.best[id]}</b>` : `<span>About ${G.mins} minutes</span>`}</small></div></a>`; }).join('');
 }
@@ -30,7 +33,7 @@ function about(G, u) {
 }
 function end(G, u) {
   const s = u.s, c = s.score, t = c.total, fmt = G.fmt || K.money, all = sweeps[G.id] ||= K.sweep(G), top = all.slice().sort((a, b) => b.best - a.best)[0];
-  return K.head(`${t >= 75 ? 'A great run' : t >= 55 ? 'A solid run' : t >= 35 ? 'A rough run' : 'A hard lesson'} for ${G.company}`, G.theory) +
+  return K.head(K.verdict(t, won(G, s)), `${t >= 75 ? 'A great run' : t >= 50 ? 'A solid run' : t >= 35 ? 'A rough run' : 'A hard lesson'} for ${G.company}. ${won(G, s) ? 'You won the vote.' : t >= 50 ? 'You scored 50 or more.' : 'It takes 50 to survive.'}`) +
     `<div class="score"><div class="big">${t}</div><p>Results <b>${c.outcome}</b><br>Calls <b>${c.calls}</b><br>${u.replay ? 'You had seen this market before, so this run does not change your best score.' : `Best so far <b>${H.best[G.id]}</b>`}</p></div><div class="tale">${G.ending(s)}</div>` +
     K.two(`<h3>You against other strategies, same market</h3>${K.bars([['You', c.mine, 1], ...Object.entries(c.bots)], fmt)}<p class="note">${G.worthNote}</p>`,
       `<h3>Would it hold in other markets?</h3>${K.bars(all.map(x => [x.name, x.best]), K.pct)}<p class="note">Each strategy played 100 other markets. The bar shows how often it came out on top, ties included. Here <b>${top.name.toLowerCase()}</b> did best most often. That follows from the rules of this game, not from real buyers.</p>`) +
@@ -104,6 +107,7 @@ const hot = window.claude?.hot;
 const boot = data => {
   let old = data && data.H; if (!old) try { old = JSON.parse(localStorage.getItem(KEY)); } catch {}
   if (old && old.runs) H = { ...H, ...old };
+  H.player ||= 1 + Math.floor(Math.random() * 456); K.player = String(H.player).padStart(3, '0'); save();
   window.Runway.start(data); show(true);
 };
 hot?.snapshot?.(() => ({ U: window.Runway.state(), H }));

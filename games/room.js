@@ -61,6 +61,7 @@ Games.room = {
   init: seed => { const r = rng(seed, 'mood'); return { v: 1, seed, t: 0, left: ACT, sup: P.map(p => clamp(p.start + between(r, -7, 7), 5, 90)), known: {}, ears: {}, truth: {}, pitched: {}, used: {}, seen: {}, proof: 0, notes: [], week: [], calls: [], log: [], hist: [1] }; },
   draft: (s, o) => ({ at: o ? o.at : 0, need: o ? o.need : 0, by: null, guess: P.map((_, i) => mood(s, i) >= YES) }),
   worth: s => s.vote.n, worthNote: 'Yes votes out of nine. Winning takes six, with neither finance nor security blocking.', fmt: v => (Math.round(v * 10) / 10) + ' yes',
+  won: s => s.vote.result === 'win',
   outcome: s => s.vote.result === 'win' ? clamp(75 + (s.vote.n - 6) * 10, 75, 100) : s.vote.result === 'pilot' ? 50 : s.vote.n * 7,
   bots: { 'Champion only': s => learned(s, [0]), 'Pitch by job title': s => { for (let k = 0; k < ACT; k++) { const i = (s.t * ACT + k) % 9; act(s, { n: 'pitch', i, need: P[i].need }); } step(s, {}); }, 'Champion and the two blockers': s => learned(s, [0, 1, 2]), 'Ask first, then use allies': s => learned(s, [0, 1, 2, 3, 4, 5, 6, 7, 8]) },
   stats: s => [['Seem to be yes', P.filter((_, i) => mood(s, i) >= YES).length + ' of 9'], ['Needed to win', '6'], ['Actions left', String(s.left)], ['People you have met', Object.keys(s.known).length + ' of 9'], ['Can block', 'Rafe, Sunniva']],
